@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA Development | Капитальное загородное строительство</title>
+    
+    <!-- Возвращаем изысканные шрифты первого концепта -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Первоначальная цветовая ДНК (Кедр и Хвоя) --- */
+        :root {
+            --bg-alabaster: #F9F8F6; /* Светлый туманный фон */
+            --pine-green: #1C2E24;   /* Хвоя сосны */
+            --cedar-wood: #4A3B32;   /* Кедровое дерево */
+            --text-dark: #1A1A1A;    /* Антрацит */
+            --text-light: #F9F8F6;
+            --font-title: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-alabaster);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Элегантная анимация появления --- */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Навигация (Минимализм первого экрана) --- */
+        header {
+            position: absolute;
+            top: 0; left: 0; width: 100%; z-index: 10;
+            padding: 40px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2rem; font-weight: 600; letter-spacing: 0.15em;
+            color: var(--text-light); text-decoration: none;
+        }
+
+        .nav-contacts {
+            font-size: 0.9rem; letter-spacing: 0.05em;
+            color: var(--text-light); opacity: 0.9; text-align: right;
+            line-height: 1.5;
+        }
+
+        /* --- Главный экран --- */
+        .hero {
+            position: relative; height: 100vh; min-height: 800px;
+            display: flex; align-items: flex-end; padding: 0 8% 80px 8%;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+            background-color: var(--pine-green);
+        }
+
+        .hero-video-container video {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.45;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; width: 100%;
+            display: grid; grid-template-columns: 2fr 1fr; gap: 60px; align-items: flex-end;
+        }
+
+        .hero-left h1 {
+            font-family: var(--font-title); font-size: clamp(2.5rem, 4.5vw, 5.5rem);
+            font-weight: 400; line-height: 1.1; color: var(--text-light); margin-bottom: 30px;
+            animation: revealUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .hero-left h1 em {
+            font-style: italic; font-family: var(--font-title);
+        }
+
+        .hero-left p {
+            font-size: clamp(1rem, 1.2vw, 1.4rem); line-height: 1.6; color: var(--text-light);
+            opacity: 0.85; max-width: 600px; font-weight: 300;
+            animation: revealUp 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .hero-right {
+            display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+            animation: revealUp 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .trust-badge {
+            border: 1px solid rgba(249, 248, 246, 0.2); background: rgba(28, 46, 36, 0.4);
+            backdrop-filter: blur(10px); padding: 30px; color: var(--text-light); margin-bottom: 40px; max-width: 360px;
+        }
+
+        .trust-badge h4 {
+            font-family: var(--font-title); font-size: 1.6rem; font-weight: 400; margin-bottom: 10px; color: #E2DCD5;
+        }
+
+        .trust-badge p { font-size: 0.9rem; line-height: 1.5; opacity: 0.8; font-weight: 300; }
+
+        .btn-premium {
+            display: inline-block; background-color: var(--pine-green); color: var(--text-light);
+            text-decoration: none; padding: 22px 45px; font-size: 0.95rem; letter-spacing: 0.1em;
+            text-transform: uppercase; font-weight: 400; border: 1px solid var(--pine-green);
+            transition: var(--transition-smooth); cursor: pointer;
+        }
+
+        .btn-premium:hover { background-color: transparent; border-color: var(--text-light); transform: translateY(-2px); }
+
+        /* --- Секции и Воздух --- */
+        .section-padding { padding: 140px 8%; background-color: var(--bg-alabaster); }
+        .section-header { margin-bottom: 70px; border-bottom: 1px solid rgba(74, 59, 50, 0.15); padding-bottom: 30px; }
+        .section-header h2 { font-family: var(--font-title); font-size: clamp(2.2rem, 3vw, 4rem); font-weight: 400; color: var(--pine-green); }
+        .section-header p { font-size: 1.05rem; color: var(--cedar-wood); margin-top: 10px; font-weight: 300; }
+
+        /* --- Блок 2: Оцифрованная репутация --- */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .stat-number { font-family: var(--font-title); font-size: clamp(4rem, 6vw, 7.5rem); line-height: 1; font-weight: 400; color: var(--pine-green); margin-bottom: 15px; }
+        .stat-title { font-family: var(--font-title); font-size: 1.6rem; color: var(--cedar-wood); margin-bottom: 10px; font-weight: 600; }
+        .stat-desc { font-size: 0.95rem; line-height: 1.6; color: var(--text-dark); opacity: 0.7; max-width: 290px; }
+
+        /* --- Блок предложений (Инженерные карточки) --- */
+        .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .house-card { background: transparent; border: 1px solid rgba(74, 59, 50, 0.15); display: flex; flex-direction: column; transition: var(--transition-smooth); }
+        .house-card:hover { border-color: var(--pine-green); background: #FFF; transform: translateY(-5px); }
+        .house-img-wrapper { width: 100%; height: 300px; overflow: hidden; position: relative; }
+        .house-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); }
+        .house-card:hover img { transform: scale(1.03); }
+        .house-info { padding: 35px; display: flex; flex-direction: column; flex-grow: 1; }
+        .house-meta { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cedar-wood); margin-bottom: 12px; font-weight: 600; }
+        .house-title { font-family: var(--font-title); font-size: 1.8rem; color: var(--text-dark); margin-bottom: 20px; font-weight: 400; }
+        
+        .house-specs { list-style: none; margin-bottom: 30px; }
+        .house-specs li { font-size: 0.9rem; line-height: 1.8; color: var(--text-dark); opacity: 0.8; position: relative; padding-left: 15px; font-weight: 300; }
+        .house-specs li::before { content: "—"; position: absolute; left: 0; color: var(--cedar-wood); }
+
+        .house-footer { margin-top: auto; border-top: 1px solid rgba(74, 59, 50, 0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .house-price { font-family: var(--font-title); font-size: 1.5rem; color: var(--pine-green); font-weight: 600; }
+        .house-link { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dark); text-decoration: none; font-weight: 600; }
+
+        /* --- Блок: География --- */
+        .map-container { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; }
+        .region-list { display: flex; flex-direction: column; gap: 35px; }
+        .region-item { border-left: 1px solid rgba(74, 59, 50, 0.2); padding-left: 25px; transition: var(--transition-smooth); }
+        .region-item:hover { border-left-color: var(--pine-green); }
+        .region-name { font-family: var(--font-title); font-size: 1.6rem; color: var(--pine-green); margin-bottom: 8px; }
+        .region-details { font-size: 0.9rem; line-height: 1.6; color: var(--text-dark); opacity: 0.75; font-weight: 300; }
+        .map-visual { background: #F3F1ED; border: 1px solid rgba(74, 59, 50, 0.15); display: flex; align-items: center; justify-content: center; }
+        .map-placeholder-text { text-align: center; font-family: var(--font-title); letter-spacing: 0.05em; color: var(--cedar-wood); font-size: 1.2rem; line-height: 1.6; }
+
+        /* --- Блок: Инженеры --- */
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .team-card { border: 1px solid rgba(74, 59, 50, 0.15); padding: 35px; transition: var(--transition-smooth); }
+        .team-role { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-wood); font-weight: 600; margin-bottom: 10px; }
+        .team-name { font-family: var(--font-title); font-size: 1.8rem; color: var(--text-dark); margin-bottom: 15px; }
+        .team-bio { font-size: 0.9rem; line-height: 1.6; color: var(--text-dark); opacity: 0.75; font-weight: 300; }
+
+        /* --- Блок: Отзывы кейсы --- */
+        .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
+        .review-card { border: 1px solid rgba(74, 59, 50, 0.15); padding: 45px; display: flex; flex-direction: column; }
+        .review-text { font-size: 1.05rem; line-height: 1.7; color: var(--text-dark); margin-bottom: 30px; font-weight: 300; font-style: italic; }
+        .review-author { margin-top: auto; border-top: 1px solid rgba(74, 59, 50, 0.1); padding-top: 20px; }
+        .author-name { font-family: var(--font-title); font-size: 1.4rem; color: var(--pine-green); margin-bottom: 5px; }
+        .author-info { font-size: 0.85rem; color: var(--cedar-wood); opacity: 0.8; }
+
+        /* --- Форма (Минимализм 2 поля) --- */
+        .contact-section { background-color: var(--pine-green) !important; color: var(--text-light); }
+        .contact-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+        .contact-left h2 { font-family: var(--font-title); font-size: clamp(2.5rem, 3.5vw, 4.5rem); font-weight: 400; line-height: 1.1; margin-bottom: 25px; }
+        .contact-left p { font-size: 1.1rem; line-height: 1.6; opacity: 0.8; font-weight: 300; }
+        
+        .minimal-form { display: flex; flex-direction: column; gap: 40px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; margin-bottom: 8px; }
+        .form-group input {
+            background: transparent; border: none; border-bottom: 1px solid rgba(249, 248, 246, 0.2);
+            padding: 12px 0; color: var(--text-light); font-family: var(--font-body); font-size: 1.1rem;
+            transition: var(--transition-smooth); outline: none; font-weight: 300;
+        }
+        .form-group input:focus { border-bottom-color: var(--text-light); }
+        
+        .btn-submit {
+            background: var(--text-light); color: var(--pine-green); border: 1px solid var(--text-light);
+            padding: 22px; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase;
+            font-weight: 500; cursor: pointer; transition: var(--transition-smooth); margin-top: 10px;
+        }
+        .btn-submit:hover { background: transparent; color: var(--text-light); }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 1100px) {
+            .offers-grid, .team-grid, .reviews-grid, .map-container, .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .hero-content { grid-template-columns: 1fr; gap: 40px; }
+            .hero { height: auto; padding-top: 160px; padding-bottom: 60px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <a href="#" class="logo">AURORA</a>
+        <div class="nav-contacts">
+            <div>Республика Казахстан</div>
+            <div style="font-weight: 500; margin-top: 5px;">+7 (777) 123-45-67</div>
+        </div>
+    </header>
+
+    <!-- Главный экран с видео-атмосферой -->
+    <section class="hero">
+        <div class="hero-video-container">
+            <!-- Стабильный CDN поток + жесткий качественный постер на случай блокировок -->
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80">
+                <source src="https://youtu.be/6_o0Sldz5nE?si=zJv94zh5xXnzstqA" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1>Архитектура, которая<br>останется <em>правнукам</em></h1>
+                <p>Проектируем и строим капитальные загородные резиденции из сибирского кедра, монолита и натурального камня. Работаем строго в рамках утвержденного бюджета от 180 до 350 млн ₸.</p>
+            </div>
+            
+            <div class="hero-right">
+                <div class="trust-badge">
+                    <h4>Гарантия 15 лет</h4>
+                    <p>Фиксируем окончательную смету до начала земляных работ. Несем полную ответственность за несущие конструкции здания по договору подряда.</p>
+                </div>
+                <a href="#offers" class="btn-premium">Изучить решения</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 2: Оцифрованная репутация -->
+    <section class="section-padding">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">14</div>
+                <div class="stat-title">Лет практики</div>
+                <div class="stat-desc">Опыт непрерывного строительства в условиях сложного климата и высокой сейсмической активности Казахстана.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">217</div>
+                <div class="stat-title">Объектов сдано</div>
+                <div class="stat-desc">Каждый дом прошел полную государственную приемку и введен в эксплуатацию как капитальное строение.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-title">По рекомендации</div>
+                <div class="stat-desc">Партнеры и клиенты доверяют нам проектирование жилья для своих семей без привлечения внешней рекламы.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Предложения домов -->
+    <section class="section-padding" id="offers" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>Инженерные решения</h2>
+            <p>Контроль материалов от заготовки до узла примыкания.</p>
+        </div>
+
+        <div class="offers-grid">
+            <div class="house-card">
+                <div class="house-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Timber 240">
+                </div>
+                <div class="house-info">
+                    <div class="house-meta">240 M² • Сибирский кедр</div>
+                    <div class="house-title">Aurora Timber 240</div>
+                    <ul class="house-specs">
+                        <li>Стены: профилированный брус сечением 240х260 мм</li>
+                        <li>Фундамент: монолитная ж/б плита, бетон марки М400</li>
+                        <li>Остекление: двухкамерный профиль Schuco (Германия)</li>
+                        <li>Кровля: кликфальц Ruukki с гарантией 50 лет</li>
+                    </ul>
+                    <div class="house-footer">
+                        <div class="house-price">195 млн ₸</div>
+                        <a href="#contact" class="house-link">Смета →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Taiga Shield">
+                </div>
+                <div class="house-info">
+                    <div class="house-meta">360 M² • Шале / Камень</div>
+                    <div class="house-title">Taiga Shield 360</div>
+                    <ul class="house-specs">
+                        <li>1 этаж: монолитный каркас с заполнением теплоблоком</li>
+                        <li>2 этаж: безусадочный клееный брус (лиственница)</li>
+                        <li>Фасад: облицовка натуральным плитняком и термодеревом</li>
+                        <li>Утепление: базальтовая плита Rockwool 150 мм</li>
+                    </ul>
+                    <div class="house-footer">
+                        <div class="house-price">285 млн ₸</div>
+                        <a href="#contact" class="house-link">Смета →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="house-card">
+                <div class="house-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Cliff Villa">
+                </div>
+                <div class="house-info">
+                    <div class="house-meta">480 M² • Монолит</div>
+                    <div class="house-title">Cliff Villa 480</div>
+                    <ul class="house-specs">
+                        <li>Конструктив: рамно-связевой железобетонный каркас</li>
+                        <li>Облицовка: крупноформатный керамогранит и композит</li>
+                        <li>Кровля: эксплуатируемая, с многослойной гидроизоляцией</li>
+                        <li>Сейсмостойкость: расчетная нагрузка до 9 баллов</li>
+                    </ul>
+                    <div class="house-footer">
+                        <div class="house-price">350 млн ₸</div>
+                        <a href="#contact" class="house-link">Смета →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта объектов -->
+    <section class="section-padding" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>География реализованных объектов</h2>
+            <p>Строим с учетом локальных особенностей грунтов и ветровых нагрузок.</p>
+        </div>
+        
+        <div class="map-container">
+            <div class="region-list">
+                <div class="region-item">
+                    <div class="region-name">Южный регион (Алматы и область)</div>
+                    <div class="region-details">142 дома сдано. Ремизовка, Каменское плато, Алма-Арасан. Проектирование с жестким расчетом сейсмики 9 баллов и устройством сложных подпорных стен.</div>
+                </div>
+                <div class="region-item">
+                    <div class="region-name">Северный регион (Астана и Акмолинская обл.)</div>
+                    <div class="region-details">45 домов сдано. BI Village, Garden Village. Устройство свайных полей глубокого заложения из-за грунтовых вод. Утепление контура под температурный режим -40°C.</div>
+                </div>
+                <div class="region-item">
+                    <div class="region-name">Запад и Восток (Боровое, Шымкент)</div>
+                    <div class="region-details">30 домов сдано. Работа с твердыми скальными грунтами в Боровом и интеграция систем глубокого кондиционирования для южных регионов.</div>
+                </div>
+            </div>
+            <div class="map-visual">
+                <div class="map-placeholder-text">
+                    <span style="font-size: 2rem; color: var(--pine-green);">•</span><br>
+                    ИНТЕРАКТИВНАЯ КАРТА ОБЪЕКТОВ<br>
+                    <span style="font-size: 0.85rem; font-family: var(--font-body); opacity: 0.7;">217 сданных резиденций нанесены на генплан</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Команда -->
+    <section class="section-padding" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>Команда разработки и технадзора</h2>
+            <p>Специалисты с высшим строительным образованием и государственными лицензиями.</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-role">Архитектура</div>
+                <div class="team-name">Руслан Ахметов</div>
+                <div class="team-bio">Главный архитектор. 18 лет стажа. Выпускник КазГАСА. Специализируется на интеграции тяжелых комбинированных строений в горный рельеф. Координирует проект от концепта до рабочих чертежей.</div>
+            </div>
+            <div class="team-card">
+                <div class="team-role">Инженерия и Технадзор</div>
+                <div class="team-name">Данияр Ибрагимов</div>
+                <div class="team-bio">Руководитель техконтроля. Инженер-строитель с аттестацией ГАСК РК. Контролирует 12 критических этапов: от лабораторной приемки бетона до тепловизионного обследования готового контура.</div>
+            </div>
+            <div class="team-card">
+                <div class="team-role">Ландшафт и Среда</div>
+                <div class="team-name">Елена Ким</div>
+                <div class="team-bio">Ведущий архитектор среды. Проектирует дренажные системы участков, интеграцию вековых хвойных деревьев в периметр застройки и организацию автоматических инженерных сетей территории.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Твердые отзывы -->
+    <section class="section-padding" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>Отчеты из опыта эксплуатации</h2>
+            <p>Обратная связь от владельцев построенных нами объектов.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p class="review-text">«Для меня критическим маркером была финансовая дисциплина. У меня был опыт, когда подрядчики поднимали цену фундамента на ходу. В AURORA смета на дом в Ремизовке (320 кв.м) была зафиксирована до тенге. Технадзор высылал детальные фотоотчеты каждые три дня. Дом перенес две зимы, затраты на газ минимальные за счет правильной толщины кедрового бруса».</p>
+                <div class="review-author">
+                    <div class="author-name">Марат Сабитов</div>
+                    <div class="author-info">Учредитель транспортно-логистической компании, Алматы</div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">«В Астане главная проблема — грунты и сильный ветер. Искал компанию, способную сделать грамотный расчет свайного основания и теплового контура. Конструкторы AURORA заложили монолитный фундамент на сваях с глубоким дренажем. Дом в BI Village площадью 410 кв.м не дал усадки, окна Schuco держат геометрию, сквозняков нет даже при штормовом ветре».</p>
+                <div class="review-author">
+                    <div class="author-name">Тимур Жумагулов</div>
+                    <div class="author-info">Совладелец торговой сети, Астана</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма (Пункт 9 — Имя, Телефон, Кнопка) -->
+    <section class="section-padding contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-left">
+                <h2>Обсудить техническое задание</h2>
+                <p>Оставьте контакты для связи с главным инженером. Мы проведем первичный аудит вашего участка, проанализируем параметры грунта и подготовим предварительный расчет спецификации материалов.</p>
+            </div>
+            <div class="contact-right">
+                <form class="minimal-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required placeholder="Имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (700) 000-00-00">
+                    </div>
+                    <button type="submit" class="btn-submit">Получить расчет спецификации</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
